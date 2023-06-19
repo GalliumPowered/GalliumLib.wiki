@@ -41,7 +41,7 @@ public class Main {
 
     // This annotation is important
     @RegisterPlugin
-    public static final Plugin plugin = new PluginBuilder
+    public static final Plugin plugin = new PluginBuilder()
             .setName("TestPlugin")
             .setDescription("A gallium test plugin")
             .setVersion("1.0")
