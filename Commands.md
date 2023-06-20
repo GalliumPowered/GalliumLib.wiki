@@ -27,3 +27,15 @@ public static final Plugin plugin = new PluginBuilder()
         .addCommand(new TestCommand())
         .build();
 ```
+
+# ifPlayer and ifConsole
+```java
+@Command(aliases = {"whatami"}, description = "Find out what type of command caller you are")
+public void whatamiCommand(CommandContext ctx) {
+    ctx.ifPlayer(player -> {
+        player.sendMessage(ChatMessage.from("Hello, you're a player!"));
+    }).ifConsole(caller -> {
+        caller.sendMessage(ChatMessage.from("Hello, you're the console!"));
+    });
+}
+```
