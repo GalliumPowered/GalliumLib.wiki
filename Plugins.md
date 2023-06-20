@@ -5,7 +5,7 @@ Create a new Java project in an IDE like IntelliJ
 ```groovy
 repositories {
     mavenCentral()
-    url { 'https://repo.zenoc.net/repository/' }
+    maven { url 'https://repo.zenoc.net/repository/' }
 }
 
 dependencies {
