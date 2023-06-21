@@ -43,6 +43,7 @@ public class Main {
     @RegisterPlugin
     public static final Plugin plugin = new PluginBuilder()
             .setName("TestPlugin")
+            .setId("testplugin")
             .setDescription("A gallium test plugin")
             .setVersion("1.0")
             .addAuthor("SlimeDiamond")
