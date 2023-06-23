@@ -18,15 +18,18 @@ public class TestCommand {
 Commands have to be registered in your plugin!
 
 ```java
-@RegisterPlugin
-public static final Plugin plugin = new PluginBuilder()
-        .setName("TestPlugin")
-        .setId("testplugin")
-        .setDescription("A gallium test plugin")
-        .setVersion("1.0")
-        .addAuthor("SlimeDiamond")
-        .addCommand(new TestCommand())
-        .build();
+package net.zenoc.gallium.test;
+
+import net.zenoc.gallium.api.annotations.PluginLifecycleListener;
+import net.zenoc.gallium.plugin.PluginLifecycleState;
+import net.zenoc.gallium.plugin.java.JavaPlugin;
+
+public class GalliumPlugin extends JavaPlugin {
+    @PluginLifecycleListener(PluginLifecycleState.ENABLED)
+    public void onPluginEnable() {
+        Gallium.getCommandManager().registerCommand(new TestCommand(), this);
+    }
+}
 ```
 
 # ifPlayer and ifConsole
