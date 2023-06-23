@@ -21,6 +21,7 @@ dependencies {
 
 # The meat and potatoes
 ## Defining a plugin
+> **IMPORTANT** - Do not use both an annotation and JSON to define a plugin. Pick one and only use that.
 ### JSON
 JSON can be used to define a plugin. It should be a `plugin.json` file in your resources. Consider the following template:
 ```json
