@@ -11,43 +11,58 @@ repositories {
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.9.1')
     testImplementation 'org.junit.jupiter:junit-jupiter'
-    implementation 'net.zenoc.gallium:gallium:1.0-SNAPSHOT'
+    implementation 'net.zenoc.gallium:gallium:1.1.0-beta.2'
     implementation 'org.apache.logging.log4j:log4j-core:2.19.0'
     implementation 'org.apache.logging.log4j:log4j-api:2.19.0'
     implementation 'org.apache.logging.log4j:log4j-slf4j2-impl:2.19.0'
     implementation 'org.slf4j:slf4j-api:2.0.1'
 }
-
-// Make sure the main class is set, this is where Gallium will find our plugin configuration
-jar {
-    manifest {
-        attributes(
-                "Main-Class": "net.zenoc.gallium.test.Main"
-        )
-    }
-}
 ```
 
 # The meat and potatoes
-In the main class, we'll create a plugin
+## Defining a plugin
+### JSON
+JSON can be used to define a plugin. It should be a `plugin.json` file in your resources. Consider the following template:
+```json
+{
+    "mainClass": "net.zenoc.gallium.test.Main",
+    "name": "GalliumTestPlugin",
+    "id": "testplugin",
+    "description": "A plugin for testing thingies",
+    "authors": ["SlimeDiamond"],
+    "version": "1.1"
+}
+```
+### Annotation
+Plugins can also be defined through an annotated main class. Consider the following template:
+```java
+@Plugin(name = "Gallium",
+        id = "gallium",
+        description = "Gallium internal plugin",
+        authors = { "SlimeDiamond" },
+        version = "1.0")
+```
+If you are using this method, ensure that your `Main-Class` attribute is properly set.
+## Plugin main class
+Once you have decided the method you are going to use to define your plugin, you need to create a main class. It should extend `JavaPlugin`. Consider the following example:
+
 ```java
 package net.zenoc.gallium.test;
 
-import net.zenoc.gallium.api.annotations.RegisterPlugin;
-import net.zenoc.gallium.plugin.Plugin;
-import net.zenoc.gallium.plugin.PluginBuilder;
+import net.zenoc.gallium.api.annotations.PluginLifecycleListener;
+import net.zenoc.gallium.plugin.PluginLifecycleState;
+import net.zenoc.gallium.plugin.java.JavaPlugin;
 
-public class Main {
+public class GalliumPlugin extends JavaPlugin {
+    @PluginLifecycleListener(PluginLifecycleState.ENABLED)
+    public void onPluginEnable() {
+        // Called when your plugin is enabled
+    }
 
-    // This annotation is important
-    @RegisterPlugin
-    public static final Plugin plugin = new PluginBuilder()
-            .setName("TestPlugin")
-            .setId("testplugin")
-            .setDescription("A gallium test plugin")
-            .setVersion("1.0")
-            .addAuthor("SlimeDiamond")
-            .build();
+    @PluginLifecycleListener(PluginLifecycleState.DISABLED)
+    public void onPluginDisable() {
+        // Called when your plugin is disabled
+    }
 }
 ```
 
