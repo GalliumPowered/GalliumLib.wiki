@@ -65,5 +65,5 @@ public class GalliumPlugin extends JavaPlugin {
     }
 }
 ```
-
+# Plugin time!
 Compile your plugin and put it into the `plugins/` directory of your Gallium Minecraft server. The `/plugins` command should show your plugin.
