@@ -25,13 +25,16 @@ public class TestListener {
 # Adding to the plugin
 EventListeners have to be registered in your plugin like so
 ```java
-@RegisterPlugin
-public static final Plugin plugin = new PluginBuilder()
-        .setName("TestPlugin")
-        .setId("testplugin")
-        .setDescription("A gallium test plugin")
-        .setVersion("1.0")
-        .addAuthor("SlimeDiamond")
-        .addListener(new TestListener())
-        .build();
+package net.zenoc.gallium.test;
+
+import net.zenoc.gallium.api.annotations.PluginLifecycleListener;
+import net.zenoc.gallium.plugin.PluginLifecycleState;
+import net.zenoc.gallium.plugin.java.JavaPlugin;
+
+public class GalliumPlugin extends JavaPlugin {
+    @PluginLifecycleListener(PluginLifecycleState.ENABLED)
+    public void onPluginEnable() {
+        Gallium.getEventManager().registerEvent(new TestListener());
+    }
+}
 ```
